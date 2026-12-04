@@ -4,8 +4,8 @@
     "TITLE": "Stripe",
     "DESCRIPTION": "View customer details, subscriptions, and invoices alongside your conversations.",
     "CONNECT": "Qoşul",
-    "DISCONNECT": "Disconnect from Chatwoot",
-    "DISCONNECT_NOTE": "Disconnecting removes the saved credentials from Chatwoot. Uninstall the app in Stripe to revoke its access there.",
+    "DISCONNECT": "Disconnect from Ellixar Chat",
+    "DISCONNECT_NOTE": "Disconnecting removes the saved credentials from Ellixar Chat. Uninstall the app in Stripe to revoke its access there.",
     "CONNECTED": "Connected",
     "RECONNECT": "Reconnect Stripe",
     "REAUTHORIZATION_REQUIRED": "Reconnect required",
@@ -86,7 +86,7 @@
         "CHANGE_INBOX": "Change inbox",
         "STOREFRONT_LABEL": "Shopify theme",
         "OPEN_THEME_EDITOR": "Open theme editor",
-        "ENABLE_IN_SHOPIFY": "If you previously pasted the Chatwoot snippet into your Shopify theme, remove it before enabling the app embed. In App embeds, turn on Chatwoot chat and save. Send a test message from your storefront and check that it arrives in the selected inbox.",
+        "ENABLE_IN_SHOPIFY": "If you previously pasted the Ellixar Chat snippet into your Shopify theme, remove it before enabling the app embed. In App embeds, turn on Ellixar Chat chat and save. Send a test message from your storefront and check that it arrives in the selected inbox.",
         "RECONNECT": "Reconnect Shopify",
         "RECONNECT_HELP": "Shopify rejected the saved connection. Reconnect your store to continue setting up storefront chat.",
         "LOAD_ERROR": "Could not load your storefront chat settings.",
@@ -132,7 +132,7 @@
       }
     },
     "HEADER": "İnteqrasiyalar",
-    "DESCRIPTION": "Chatwoot komandamızın səmərəliliyini artırmaq üçün bir neçə alət və xidmətlə inteqrasiya olunur. Sevdiyiniz tətbiqləri konfiqurasiya etmək üçün aşağıdakı siyahını araşdırın.",
+    "DESCRIPTION": "Ellixar Chat komandamızın səmərəliliyini artırmaq üçün bir neçə alət və xidmətlə inteqrasiya olunur. Sevdiyiniz tətbiqləri konfiqurasiya etmək üçün aşağıdakı siyahını araşdırın.",
     "LEARN_MORE": "İnteqrasiyalar haqqında daha çox məlumat əldə edin",
     "LOADING": "İnteqrasiyalar yüklənir",
     "SEARCH_PLACEHOLDER": "Search integrations...",
@@ -148,7 +148,7 @@
       "LEARN_MORE": "Webhooklar haqqında daha çox məlumat əldə edin",
       "PAYWALL": {
         "TITLE": "Webhooks are available on paid plans",
-        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Chatwoot account.",
+        "AVAILABLE_ON": "Use webhooks to receive real-time events from your Ellixar Chat account.",
         "UPGRADE_PROMPT": "Upgrade to the Startups, Business, or Enterprise plan to use webhooks.",
         "UPGRADE_NOW": "Upgrade now",
         "CANCEL_ANYTIME": "Change or cancel your plan anytime."
@@ -166,7 +166,7 @@
       "NO_RESULTS": "No webhooks found matching your search",
       "FORM": {
         "CANCEL": "Ləğv et",
-        "DESC": "Webhook hadisələri Chatwoot hesabınızda baş verənlər barədə real vaxt məlumatı verir. Zəhmət olmasa, çağırış üçün düzgün URL daxil edin.",
+        "DESC": "Webhook hadisələri Ellixar Chat hesabınızda baş verənlər barədə real vaxt məlumatı verir. Zəhmət olmasa, çağırış üçün düzgün URL daxil edin.",
         "SUBSCRIPTIONS": {
           "LABEL": "Hadisələr",
           "EVENTS": {
@@ -204,7 +204,7 @@
       "HEADER_BTN_TXT": "Yeni webhook əlavə et",
       "LOADING": "Qoşulmuş webhooklar yüklənir",
       "SEARCH_404": "Bu sorğuya uyğun element yoxdur",
-      "SIDEBAR_TXT": "<p><b>Webhooklar</b> </p> <p>Webhooklar hər bir hesab üçün təyin edilə bilən HTTP çağırışlarıdır. Onlar Chatwoot-da mesaj yaradılması kimi hadisələr tərəfindən işə düşür. Bu hesab üçün bir neçə webhook yarada bilərsiniz. <br /><br /> <b>Webhook</b> yaratmaq üçün <b>Yeni webhook əlavə et</b> düyməsini klikləyin. Mövcud webhookları Sil düyməsini klikləyərək də silə bilərsiniz.</p>",
+      "SIDEBAR_TXT": "<p><b>Webhooklar</b> </p> <p>Webhooklar hər bir hesab üçün təyin edilə bilən HTTP çağırışlarıdır. Onlar Ellixar Chat-da mesaj yaradılması kimi hadisələr tərəfindən işə düşür. Bu hesab üçün bir neçə webhook yarada bilərsiniz. <br /><br /> <b>Webhook</b> yaratmaq üçün <b>Yeni webhook əlavə et</b> düyməsini klikləyin. Mövcud webhookları Sil düyməsini klikləyərək də silə bilərsiniz.</p>",
       "LIST": {
         "404": "Bu hesab üçün heç bir webhook konfiqurasiya edilməyib.",
         "TITLE": "Webhookları idarə et",
@@ -252,8 +252,8 @@
       },
       "HELP_TEXT": {
         "TITLE": "Slack inteqrasiyasından necə istifadə etmək olar?",
-        "BODY": "Bu inteqrasiya ilə bütün gələn söhbətləriniz Slack iş sahənizdəki ***{selectedChannelName}*** kanalına sinxronlaşdırılacaq. Müştəri söhbətlərinizə birbaşa həmin kanalda nəzarət edə və heç bir mesajı qaçırmazsınız.\n\nİnteqrasiyanın əsas xüsusiyyətləri bunlardır:\n\n**Slack daxilində söhbətlərə cavab verin:** ***{selectedChannelName}*** Slack kanalında söhbətə cavab vermək üçün sadəcə mesajınızı yazıb thread kimi göndərin. Bu, Chatwoot vasitəsilə müştəriyə cavab göndərəcək. Çox sadədir!\n\n**Şəxsi qeydlər yaradın:** Əgər cavab əvəzinə şəxsi qeyd əlavə etmək istəyirsinizsə, mesajınıza ***`note:`*** ilə başlayın. Bu halda mesajınız şəxsi qalacaq və müştəriyə görünməyəcək.\n\n**Agent profilini əlaqələndirin:** Əgər Slack-də cavab verən şəxsin Chatwoot-da eyni e-poçt ünvanı ilə agent profili varsa, cavablar avtomatik olaraq həmin agent profili ilə əlaqələndiriləcək. Bu, kim nə vaxt nə yazıb asanlıqla izləməyə imkan verir. Əks halda, agent profili əlaqələndirilməyibsə, cavablar müştəriyə bot profili adından göndəriləcək.",
-        "BODY_ALERT": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace, so your team can pick them up as soon as they come in.\n\nThis integration is set to **Alerts only**, which means the Slack thread is a safe space for internal discussion. Anything your team posts there stays in Slack and is never sent to the customer.\n\n**Respond to the customer from Chatwoot:** Open the conversation from the link shared in the thread and reply from the Chatwoot dashboard. Replies and private notes added in Chatwoot keep appearing in the Slack thread, so everyone stays in the loop.",
+        "BODY": "Bu inteqrasiya ilə bütün gələn söhbətləriniz Slack iş sahənizdəki ***{selectedChannelName}*** kanalına sinxronlaşdırılacaq. Müştəri söhbətlərinizə birbaşa həmin kanalda nəzarət edə və heç bir mesajı qaçırmazsınız.\n\nİnteqrasiyanın əsas xüsusiyyətləri bunlardır:\n\n**Slack daxilində söhbətlərə cavab verin:** ***{selectedChannelName}*** Slack kanalında söhbətə cavab vermək üçün sadəcə mesajınızı yazıb thread kimi göndərin. Bu, Ellixar Chat vasitəsilə müştəriyə cavab göndərəcək. Çox sadədir!\n\n**Şəxsi qeydlər yaradın:** Əgər cavab əvəzinə şəxsi qeyd əlavə etmək istəyirsinizsə, mesajınıza ***`note:`*** ilə başlayın. Bu halda mesajınız şəxsi qalacaq və müştəriyə görünməyəcək.\n\n**Agent profilini əlaqələndirin:** Əgər Slack-də cavab verən şəxsin Ellixar Chat-da eyni e-poçt ünvanı ilə agent profili varsa, cavablar avtomatik olaraq həmin agent profili ilə əlaqələndiriləcək. Bu, kim nə vaxt nə yazıb asanlıqla izləməyə imkan verir. Əks halda, agent profili əlaqələndirilməyibsə, cavablar müştəriyə bot profili adından göndəriləcək.",
+        "BODY_ALERT": "With this integration, all of your incoming conversations will be synced to the ***{selectedChannelName}*** channel in your Slack workspace, so your team can pick them up as soon as they come in.\n\nThis integration is set to **Alerts only**, which means the Slack thread is a safe space for internal discussion. Anything your team posts there stays in Slack and is never sent to the customer.\n\n**Respond to the customer from Ellixar Chat:** Open the conversation from the link shared in the thread and reply from the Ellixar Chat dashboard. Replies and private notes added in Ellixar Chat keep appearing in the Slack thread, so everyone stays in the loop.",
         "SELECTED": "seçilmiş"
       },
       "MESSAGE_MODE": {
@@ -275,7 +275,7 @@
         "OPTION_LABEL": "Kanal seçin",
         "UPDATE": "Yenilə",
         "BUTTON_TEXT": "Kanalı qoş",
-        "DESCRIPTION": "Slack iş sahəniz artıq Chatwoot ilə əlaqələndirilib. Lakin, inteqrasiya hazırda aktiv deyil. İnteqrasiyanı aktivləşdirmək və Chatwoot-a kanal qoşmaq üçün aşağıdakı düyməni basın.\n\n**Qeyd:** Əgər özəl kanalı qoşmağa çalışırsınızsa, bu addımı etməzdən əvvəl Chatwoot tətbiqini Slack kanalına əlavə edin.",
+        "DESCRIPTION": "Slack iş sahəniz artıq Ellixar Chat ilə əlaqələndirilib. Lakin, inteqrasiya hazırda aktiv deyil. İnteqrasiyanı aktivləşdirmək və Ellixar Chat-a kanal qoşmaq üçün aşağıdakı düyməni basın.\n\n**Qeyd:** Əgər özəl kanalı qoşmağa çalışırsınızsa, bu addımı etməzdən əvvəl Ellixar Chat tətbiqini Slack kanalına əlavə edin.",
         "ATTENTION_REQUIRED": "Diqqət tələb olunur",
         "EXPIRED": "Slack inteqrasiyanızın müddəti bitib. Slack-də mesaj almağa davam etmək üçün inteqrasiyanı silin və iş sahənizi yenidən qoşun."
       },
@@ -378,7 +378,7 @@
     "DASHBOARD_APPS": {
       "TITLE": "Panel Tətbiqləri",
       "HEADER_BTN_TXT": "Yeni panel tətbiqi əlavə et",
-      "SIDEBAR_TXT": "<p><b>Panel Tətbiqləri</b></p><p>Panel Tətbiqləri təşkilatlara Chatwoot paneli daxilində müştəri dəstəyi agentləri üçün kontekst təmin etmək məqsədilə tətbiq yerləşdirməyə imkan verir. Bu xüsusiyyət sizə tətbiqi müstəqil şəkildə yaratmağa və istifadəçi məlumatları, onların sifarişləri və ya əvvəlki ödəniş tarixçəsini təmin etmək üçün panelə yerləşdirməyə imkan verir.</p><p>Chatwoot panelində tətbiqinizi yerləşdirdikdə, tətbiqiniz söhbətin və əlaqənin kontekstini pəncərə hadisəsi kimi alacaq. Konteksti almaq üçün səhifənizdə message hadisəsi üçün dinləyici tətbiq edin.</p><p>Yeni panel tətbiqi əlavə etmək üçün 'Yeni panel tətbiqi əlavə et' düyməsini klikləyin.</p>",
+      "SIDEBAR_TXT": "<p><b>Panel Tətbiqləri</b></p><p>Panel Tətbiqləri təşkilatlara Ellixar Chat paneli daxilində müştəri dəstəyi agentləri üçün kontekst təmin etmək məqsədilə tətbiq yerləşdirməyə imkan verir. Bu xüsusiyyət sizə tətbiqi müstəqil şəkildə yaratmağa və istifadəçi məlumatları, onların sifarişləri və ya əvvəlki ödəniş tarixçəsini təmin etmək üçün panelə yerləşdirməyə imkan verir.</p><p>Ellixar Chat panelində tətbiqinizi yerləşdirdikdə, tətbiqiniz söhbətin və əlaqənin kontekstini pəncərə hadisəsi kimi alacaq. Konteksti almaq üçün səhifənizdə message hadisəsi üçün dinləyici tətbiq edin.</p><p>Yeni panel tətbiqi əlavə etmək üçün 'Yeni panel tətbiqi əlavə et' düyməsini klikləyin.</p>",
       "DESCRIPTION": "Panel Tətbiqləri təşkilatlara müştəri dəstəyi agentləri üçün kontekst təmin etmək məqsədilə panel daxilində tətbiq yerləşdirməyə imkan verir. Bu xüsusiyyət sizə tətbiqi müstəqil şəkildə yaratmağa və istifadəçi məlumatları, onların sifarişləri və ya əvvəlki ödəniş tarixçəsini təmin etmək üçün yerləşdirməyə imkan verir.",
       "LEARN_MORE": "Dashboard Tətbiqləri haqqında daha çox məlumat əldə edin",
       "COUNT": "{n} dashboard app | {n} dashboard apps",
@@ -1799,7 +1799,7 @@
           "ADD": "Add verified email",
           "EMAIL": "Contact email",
           "EMAIL_DESCRIPTION": "The contact's verified email address",
-          "HELP": "Filled by Chatwoot from the email the contact confirmed with a one-time code. Captain cannot see or change it in customer conversations."
+          "HELP": "Filled by Ellixar Chat from the email the contact confirmed with a one-time code. Captain cannot see or change it in customer conversations."
         },
         "REQUEST_TEMPLATE": {
           "LABEL": "Sorğu Gövdəsi Şablonu (İstəyə bağlı)",
@@ -1846,7 +1846,7 @@
       },
       "UPDATE_TOKEN": {
         "TITLE": "Update the token of {name}",
-        "DESCRIPTION": "Chatwoot checks the new token with the server before it saves it.",
+        "DESCRIPTION": "Ellixar Chat checks the new token with the server before it saves it.",
         "CONFIRM": "Save token",
         "SUCCESS": "Token updated.",
         "ERROR": "Could not update the token."
@@ -1856,7 +1856,7 @@
         "FAILED": "Could not sign in to the server. Try again.",
         "ERROR": "Could not start the sign-in.",
         "OPENING_TITLE": "Opening the sign-in for {name}",
-        "OPENING_DESCRIPTION": "Chatwoot is setting up the sign-in with the server. Its sign-in page opens in a moment."
+        "OPENING_DESCRIPTION": "Ellixar Chat is setting up the sign-in with the server. Its sign-in page opens in a moment."
       },
       "DELETE": {
         "TITLE": "Remove {name}?",
@@ -1889,7 +1889,7 @@
         "CHANGED": "Changed by the server",
         "NO_LIVE_TOOLS": "The server lists no tools.",
         "PARAMS_TITLE": "Decide who fills each parameter",
-        "PARAMS_DESCRIPTION": "Captain fills parameters from the conversation. Captain does not see a parameter that Chatwoot fills, so a customer cannot change it.",
+        "PARAMS_DESCRIPTION": "Captain fills parameters from the conversation. Captain does not see a parameter that Ellixar Chat fills, so a customer cannot change it.",
         "NO_PARAMS": "No parameters. Captain calls this tool as it is.",
         "PARAM_COUNT": "{n} parameter | {n} parameters",
         "REQUIRED": "tələb olunur",
@@ -1901,8 +1901,8 @@
         "FIXED_PLACEHOLDER": "Value",
         "HINTS": {
           "MODEL": "Captain fills this from the conversation.",
-          "VERIFIED_EMAIL": "Chatwoot fills this with the email the customer verified with a one-time code.",
-          "FIXED": "Chatwoot always sends this value.",
+          "VERIFIED_EMAIL": "Ellixar Chat fills this with the email the customer verified with a one-time code.",
+          "FIXED": "Ellixar Chat always sends this value.",
           "EMAIL": "This email is not verified. A customer could type someone else's.",
           "ID": "Captain fills this ID. A customer can pass any ID they know. Nothing checks that the record is theirs."
         },
@@ -1943,7 +1943,7 @@
           "HEADER_PLACEHOLDER": "Header name, such as X-API-Key",
           "URL_PLACEHOLDER": "mcp.example.com/mcp",
           "NEEDS_TOKEN": "This server needs an access token.",
-          "TOKEN_HELP": "Chatwoot stores it encrypted. Every customer conversation uses this one sign-in, so the server sees calls as coming from your business.",
+          "TOKEN_HELP": "Ellixar Chat stores it encrypted. Every customer conversation uses this one sign-in, so the server sees calls as coming from your business.",
           "CUSTOM_HEADER": "Send it in a custom header",
           "CONNECT": "Qoşul",
           "CONTINUE_TO": "Continue to {name}",

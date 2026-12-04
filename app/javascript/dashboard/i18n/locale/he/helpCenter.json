@@ -892,7 +892,7 @@
       "CONFIRM_BUTTON_LABEL": "צור",
       "NAME": {
         "LABEL": "שם",
-        "PLACEHOLDER": "מדריך למשתמש | Chatwoot",
+        "PLACEHOLDER": "מדריך למשתמש | Ellixar Chat",
         "MESSAGE": "בחר שם לפורטל שלך.",
         "ERROR": "שם שדה חובה"
       },
@@ -1044,7 +1044,7 @@
         "HEADER": "אינטגרציות",
         "DESCRIPTION": "Connect tools that extend what your help center can do.",
         "LIVE_CHAT": {
-          "TITLE": "Live chat with Chatwoot",
+          "TITLE": "Live chat with Ellixar Chat",
           "DESCRIPTION": "Show a live chat widget on your help center so visitors can reach you while they read.",
           "PLACEHOLDER": "בחר ווידג'ט צ'אט חי",
           "NONE_OPTION": "אין ווידג'ט"

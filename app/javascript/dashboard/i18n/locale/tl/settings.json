@@ -37,7 +37,7 @@
       },
       "INTERFACE_SECTION": {
         "TITLE": "Interface",
-        "NOTE": "I-customize ang hitsura at pakiramdam ng iyong Chatwoot dashboard.",
+        "NOTE": "I-customize ang hitsura at pakiramdam ng iyong Ellixar Chat dashboard.",
         "FONT_SIZE": {
           "TITLE": "Laki ng font",
           "NOTE": "Ayusin ang laki ng teksto sa buong dashboard ayon sa iyong kagustuhan.",
@@ -664,7 +664,7 @@
   },
   "COPILOT_SETTINGS": {
     "TITLE": "Copilot",
-    "DESCRIPTION": "Copilot helps your agents inside Chatwoot. Customers never see it.",
+    "DESCRIPTION": "Copilot helps your agents inside Ellixar Chat. Customers never see it.",
     "LINK_TEXT": "Learn more about Copilot",
     "LOADING": "Loading Copilot settings...",
     "HOME_SCREEN": {
@@ -780,7 +780,7 @@
       "TITLE": "Legal & Compliance",
       "DPA": {
         "TITLE": "Data Processing Agreement (DPA)",
-        "DESCRIPTION": "Sign a Data Processing Agreement between your organization and Chatwoot.",
+        "DESCRIPTION": "Sign a Data Processing Agreement between your organization and Ellixar Chat.",
         "BUTTON_TXT": "Sign DPA"
       },
       "TRUST_CENTER": {
@@ -806,11 +806,11 @@
     "NO_BILLING_USER": "Inaayos pa ang iyong billing account. Pakipag-refresh ang pahina at subukang muli.",
     "SHOPIFY": {
       "TITLE": "Billing through Shopify",
-      "DESCRIPTION": "Your Chatwoot subscription is billed and managed securely through Shopify.",
+      "DESCRIPTION": "Your Ellixar Chat subscription is billed and managed securely through Shopify.",
       "UNAVAILABLE": "Shopify billing is unavailable right now. Please contact support if this continues.",
       "LOADING": "Checking your Shopify subscription...",
       "PLAN_TITLE": "Shopify subscription",
-      "PLAN_DESCRIPTION": "Choose or manage your Chatwoot plan securely in Shopify.",
+      "PLAN_DESCRIPTION": "Choose or manage your Ellixar Chat plan securely in Shopify.",
       "CURRENT_PLAN": "Current plan",
       "SUBSCRIPTION_STATUS": "Status",
       "PRICE": "Price",
@@ -901,7 +901,7 @@
       "SP_ENTITY_ID": {
         "LABEL": "SP Entity ID",
         "HELP": "Natanging pagkakakilanlan para sa application na ito bilang isang service provider (awtomatikong ginawa).",
-        "TOOLTIP": "Natanging pagkakakilanlan para sa Chatwoot bilang Service Provider - I-configure ito sa iyong mga setting ng IdP"
+        "TOOLTIP": "Natanging pagkakakilanlan para sa Ellixar Chat bilang Service Provider - I-configure ito sa iyong mga setting ng IdP"
       },
       "IDP_ENTITY_ID": {
         "LABEL": "Entity ID ng Tagapagbigay ng Pagkakakilanlan",
@@ -1000,7 +1000,7 @@
     }
   },
   "CREATE_ACCOUNT": {
-    "NO_ACCOUNT_WARNING": "Naku! Hindi kami makakita ng anumang Chatwoot account. Mangyaring gumawa ng bagong account upang magpatuloy.",
+    "NO_ACCOUNT_WARNING": "Naku! Hindi kami makakita ng anumang Ellixar Chat account. Mangyaring gumawa ng bagong account upang magpatuloy.",
     "NEW_ACCOUNT": "Bagong Account",
     "SELECTOR_SUBTITLE": "Gumawa ng bagong account",
     "API": {

@@ -171,8 +171,8 @@
     "PAYMENT_PENDING_AGENT": "A fiók befizetése lejárt. A rendezéshez forduljon a rendszergazdához.",
     "INSTALLATION_PAYMENT_PENDING": "A telepítés díjának fizetési határideje lejárt. Az előfizetés megszüntetésének elkerülése érdekében nyissa meg a számlázást.",
     "INSTALLATION_PAYMENT_PENDING_MEMBER": "A telepítés díjának fizetési határideje lejárt. A rendezéséhez forduljon a telepítés tulajdonosához vagy egy szuperadminisztrátorhoz.",
-    "UPGRADE": "Upgrade to continue using Chatwoot",
-    "LIMITS_UPGRADE": "A fiókod túllépte a használati korlátokat. Kérjük, frissítsd tervedet a Chatwoot használatának folytatásához",
+    "UPGRADE": "Upgrade to continue using Ellixar Chat",
+    "LIMITS_UPGRADE": "A fiókod túllépte a használati korlátokat. Kérjük, frissítsd tervedet a Ellixar Chat használatának folytatásához",
     "OPEN_BILLING": "Számlázási beállítások megnyitása"
   },
   "FORMS": {
