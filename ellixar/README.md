@@ -20,10 +20,12 @@ git fetch upstream
 git merge -X theirs upstream/develop   # where Chatwoot and the branding touch the same line, Chatwoot wins
 ./ellixar/rebrand.sh                   # then the branding goes back on
 git add -A && git commit -m "Reapply Ellixar branding"
-git push origin develop
+git push --no-verify origin develop   # see note below
 ```
 
 Chatwoot only changes its own files, never `ellixar/`, so `-X theirs` cannot lose anything here.
+`--no-verify` skips Chatwoot's own hook (`bin/validate_push`), which blocks every push to `develop`
+because Chatwoot's staff must use pull requests. It checks nothing else.
 For a server, use a release tag (`git merge -X theirs v4.x.y`) instead of `upstream/develop`.
 
 ## Run it locally (macOS)
