@@ -27,7 +27,7 @@ UPSTREAM_COLOR='#2781F6'
 
 echo "1. Logos and icons"
 cp "$KIT"/assets/brand-assets/*.svg public/brand-assets/
-cp "$KIT"/assets/icons/*.png public/
+cp "$KIT"/assets/icons/*.png "$KIT"/assets/icons/favicon.ico public/
 
 echo "2. Default settings for new installs"
 perl -0pi -e '
@@ -48,6 +48,9 @@ echo "3. Text people read"
     perl -pi -e 's/\bChatwoot\b(?!\.[a-z_]|::)/$ENV{BRAND_NAME}/g' "$file"
   fi
 done
+
+# The Super Admin tab title uses the Rails app's internal name, which is "Chatwoot".
+perl -pi -e 's/<%= application_title %>/$ENV{BRAND_NAME}/' app/views/layouts/super_admin/application.html.erb
 
 echo "4. Browser theme color"
 perl -pi -e "s/\Q$UPSTREAM_COLOR\E/$BRAND_COLOR/g" public/manifest.json app/views/layouts/vueapp.html.erb

@@ -26,6 +26,29 @@ git push origin develop
 Chatwoot only changes its own files, never `ellixar/`, so `-X theirs` cannot lose anything here.
 For a server, use a release tag (`git merge -X theirs v4.x.y`) instead of `upstream/develop`.
 
+## Run it locally (macOS)
+
+You need Ruby 3.4.13 (rbenv), Node 24 with pnpm (`corepack enable pnpm`) and Docker (Colima).
+
+```sh
+colima start
+docker compose -f ellixar/dev/compose.yaml up -d     # Postgres on 5442, Redis on 6380
+cp .env.example .env    # then set the lines listed below
+bundle config set --local path vendor/bundle && bundle install
+pnpm install && pnpm build:sdk                       # build:sdk once, for the widget loader
+gem install foreman dotenv
+bundle exec rails db:chatwoot_prepare
+pnpm start:dev          # web on http://localhost:3000, plus Sidekiq and Vite
+```
+
+`.env` lines that matter: `POSTGRES_HOST=127.0.0.1`, `POSTGRES_PORT=5442`, `POSTGRES_PASSWORD=postgres`,
+`REDIS_URL=redis://127.0.0.1:6380`, `FRONTEND_URL=http://localhost:3000`, `DISABLE_ENTERPRISE=true`,
+`LETTER_OPENER=true` (emails open in the browser and are never sent) and `ANNOTATERB_SKIP_ON_DB_TASKS=1`.
+
+With a copy of real data, switch off its email and WhatsApp credentials before starting Sidekiq,
+or it logs in to the real inboxes. After a migration, discard any `db/schema.rb` change that only
+reorders columns.
+
 ## Server settings that must stay
 
 - `DISABLE_ENTERPRISE=true`. Without it, Chatwoot's enterprise code resets the name, logo and brand
