@@ -70,7 +70,7 @@ describe('useListCommands', () => {
       .filter(command => command.parent === 'switch_tab')
       .map(command => command.id);
 
-    expect(tabs).toEqual(['tab-me']);
+    expect(tabs).toEqual(['tab-me', 'tab-assistant']);
   });
 
   it('keeps only sorting while filters or a folder drive the list', () => {

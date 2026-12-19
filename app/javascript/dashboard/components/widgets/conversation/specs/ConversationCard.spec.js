@@ -59,6 +59,18 @@ describe('ConversationCard', () => {
     expect(wrapper.findComponent({ name: 'CardLabels' }).exists()).toBe(false);
   });
 
+  it('marks a conversation the assistant is handling', () => {
+    const wrapper = mountComponent({ status: 'pending' });
+
+    expect(wrapper.text()).toContain('CHAT_LIST.ASSISTANT_HANDLING');
+  });
+
+  it('does not mark an open conversation', () => {
+    const wrapper = mountComponent({ status: 'open' });
+
+    expect(wrapper.text()).not.toContain('CHAT_LIST.ASSISTANT_HANDLING');
+  });
+
   it('uses the bot icon for a Captain assignee', () => {
     const wrapper = mountComponent(
       { meta: { assignee_type: 'Captain::Assistant' } },

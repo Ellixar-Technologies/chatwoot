@@ -4,6 +4,7 @@ export default {
     ME: 'me',
     UNASSIGNED: 'unassigned',
     ALL: 'all',
+    ASSISTANT: 'assistant',
   },
   STATUS_TYPE: {
     OPEN: 'open',

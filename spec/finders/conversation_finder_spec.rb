@@ -71,7 +71,7 @@ describe ConversationFinder do
       it 'counts nothing when the agent cannot access the inbox' do
         result = described_class.new(user_1, { inbox_id: restricted_inbox.id }).perform_meta_only
 
-        expect(result[:count]).to eq(mine_count: 0, assigned_count: 0, unassigned_count: 0, all_count: 0)
+        expect(result[:count]).to eq(mine_count: 0, assigned_count: 0, unassigned_count: 0, all_count: 0, assistant_count: 0)
       end
     end
 
@@ -185,8 +185,66 @@ describe ConversationFinder do
                                        mine_count: 2,
                                        assigned_count: 4,
                                        unassigned_count: 1,
-                                       all_count: 5
+                                       all_count: 5,
+                                       assistant_count: 0
                                      })
+      end
+    end
+
+    context 'with pending conversations handled by the agent bot' do
+      let!(:pending_conversation) { create(:conversation, account: account, inbox: inbox, status: 'pending') }
+      let!(:snoozed_conversation) { create(:conversation, account: account, inbox: inbox, status: 'snoozed') }
+
+      it 'includes pending conversations in the open list' do
+        result = described_class.new(user_1, { status: 'open', assignee_type: 'all' }).perform
+
+        expect(result[:conversations]).to include(pending_conversation)
+        expect(result[:conversations]).not_to include(snoozed_conversation)
+        expect(result[:conversations].length).to be 5
+      end
+
+      it 'includes pending conversations in the default list' do
+        result = described_class.new(user_1, { assignee_type: 'unassigned' }).perform
+
+        expect(result[:conversations]).to include(pending_conversation)
+      end
+
+      it 'keeps the pending filter to pending conversations only' do
+        result = described_class.new(user_1, { status: 'pending', assignee_type: 'all' }).perform
+
+        expect(result[:conversations]).to contain_exactly(pending_conversation)
+      end
+
+      it 'keeps other statuses unchanged' do
+        result = described_class.new(user_1, { status: 'resolved', assignee_type: 'all' }).perform
+
+        expect(result[:conversations]).not_to include(pending_conversation)
+        expect(result[:conversations].length).to be 1
+      end
+
+      it 'lists only pending conversations on the assistant tab' do
+        result = described_class.new(user_1, { status: 'open', assignee_type: 'assistant' }).perform
+
+        expect(result[:conversations]).to contain_exactly(pending_conversation)
+      end
+
+      it 'counts pending conversations for the assistant tab' do
+        result = described_class.new(user_1, { status: 'open', assignee_type: 'assistant' }).perform
+
+        expect(result[:count]).to eq(mine_count: 2, assigned_count: 3, unassigned_count: 2, all_count: 5, assistant_count: 1)
+      end
+
+      it 'returns the same assistant count from perform_meta_only' do
+        meta_result = described_class.new(user_1, { status: 'open' }).perform_meta_only
+
+        expect(meta_result[:count][:assistant_count]).to eq(1)
+      end
+
+      it 'counts pending conversations when the legacy count path is used' do
+        result = described_class.new(user_1, { q: 'hello' })
+        create(:message, account: account, inbox: inbox, conversation: pending_conversation, content: 'hello there')
+
+        expect(result.perform[:count][:assistant_count]).to eq(1)
       end
     end
 
@@ -280,7 +338,8 @@ describe ConversationFinder do
                                        mine_count: 2,
                                        assigned_count: 3,
                                        unassigned_count: 1,
-                                       all_count: 4
+                                       all_count: 4,
+                                       assistant_count: 0
                                      })
       end
 

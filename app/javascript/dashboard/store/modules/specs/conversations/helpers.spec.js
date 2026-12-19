@@ -2,6 +2,7 @@ import {
   findPendingMessageIndex,
   sortComparator,
   applyPageFilters,
+  filterByStatus,
   filterByInbox,
   filterByTeam,
   filterByLabel,
@@ -122,6 +123,34 @@ describe('#applyPageFilters', () => {
       };
       expect(applyPageFilters(conversationList[1], filters)).toEqual(true);
     });
+    it('keeps pending conversations in the open list', () => {
+      expect(applyPageFilters(conversationList[3], { status: 'open' })).toEqual(
+        true
+      );
+    });
+  });
+});
+
+describe('#filterByStatus', () => {
+  it('matches open and pending conversations for the open filter', () => {
+    expect(filterByStatus('open', 'open')).toBe(true);
+    expect(filterByStatus('pending', 'open')).toBe(true);
+    expect(filterByStatus('resolved', 'open')).toBe(false);
+    expect(filterByStatus('snoozed', 'open')).toBe(false);
+  });
+
+  it('matches only pending conversations for the pending filter', () => {
+    expect(filterByStatus('pending', 'pending')).toBe(true);
+    expect(filterByStatus('open', 'pending')).toBe(false);
+  });
+
+  it('matches the exact status for other filters', () => {
+    expect(filterByStatus('resolved', 'resolved')).toBe(true);
+    expect(filterByStatus('pending', 'resolved')).toBe(false);
+  });
+
+  it('matches every status for the all filter', () => {
+    expect(filterByStatus('snoozed', 'all')).toBe(true);
   });
 });
 

@@ -228,6 +228,79 @@ describe('#getters', () => {
       ]);
     });
   });
+  describe('#getAssistantChats', () => {
+    const conversationList = [
+      { id: 1, inbox_id: 2, status: 'open', meta: {}, labels: [] },
+      { id: 2, inbox_id: 2, status: 'pending', meta: {}, labels: [] },
+      {
+        id: 3,
+        inbox_id: 3,
+        status: 'pending',
+        meta: { assignee: { id: 1 } },
+        labels: [],
+      },
+      { id: 4, inbox_id: 2, status: 'resolved', meta: {}, labels: [] },
+    ];
+    const rootGetters = {
+      getCurrentUser: {
+        id: 1,
+        accounts: [{ id: 1, role: 'administrator', permissions: [] }],
+      },
+      getCurrentAccountId: 1,
+    };
+    const buildGetter = state => {
+      const localGetters = {
+        getAllStatusChats: getters.getAllStatusChats(
+          state,
+          {},
+          {},
+          rootGetters
+        ),
+      };
+      return getters.getAssistantChats(state, localGetters);
+    };
+
+    it('returns only the pending conversations the agent bot is handling', () => {
+      const state = { allConversations: conversationList };
+
+      expect(
+        buildGetter(state)({ status: 'open' }).map(
+          conversation => conversation.id
+        )
+      ).toEqual([2, 3]);
+    });
+
+    it('applies the page filters', () => {
+      const state = { allConversations: conversationList };
+
+      expect(
+        buildGetter(state)({ status: 'open', inboxId: 3 }).map(
+          conversation => conversation.id
+        )
+      ).toEqual([3]);
+    });
+
+    it('drops a conversation as soon as staff take it over', () => {
+      const state = { allConversations: conversationList.map(c => ({ ...c })) };
+      const assistantChats = buildGetter(state);
+      expect(assistantChats({ status: 'open' }).map(c => c.id)).toEqual([2, 3]);
+
+      state.allConversations[1].status = 'open';
+
+      expect(assistantChats({ status: 'open' }).map(c => c.id)).toEqual([3]);
+      expect(
+        getters
+          .getAllStatusChats(
+            state,
+            {},
+            {},
+            rootGetters
+          )({ status: 'open' })
+          .map(c => c.id)
+      ).toEqual([1, 2, 3]);
+    });
+  });
+
   describe('#getParticipatingChats', () => {
     const conversationList = [
       { id: 1, inbox_id: 2, status: 1, meta: { assignee: { id: 1 } } },

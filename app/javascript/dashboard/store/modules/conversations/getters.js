@@ -177,6 +177,10 @@ const getters = {
       return shouldFilter && allowedForRole;
     });
   },
+  getAssistantChats: (_state, _getters) => activeFilters =>
+    _getters
+      .getAllStatusChats(activeFilters)
+      .filter(conversation => conversation.status === 'pending'),
   getChatListLoadingStatus: ({ listLoadingStatus }) => listLoadingStatus,
   getAllMessagesLoaded(_state) {
     const [chat] = getSelectedChatConversation(_state);

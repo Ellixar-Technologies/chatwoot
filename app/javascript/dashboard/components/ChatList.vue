@@ -104,6 +104,7 @@ const chatLists = useMapGetter('getFilteredConversations');
 const mineChatsList = useMapGetter('getMineChats');
 const allChatList = useMapGetter('getAllStatusChats');
 const unAssignedChatsList = useMapGetter('getUnAssignedChats');
+const assistantChatsList = useMapGetter('getAssistantChats');
 const participatingChatsList = useMapGetter('getParticipatingChats');
 const chatListLoading = useMapGetter('getChatListLoadingStatus');
 const activeInbox = useMapGetter('getSelectedInbox');
@@ -200,7 +201,10 @@ const assigneeTabItems = computed(() => {
 const showAssigneeInConversationCard = computed(() => {
   return (
     hasAppliedFiltersOrActiveFolders.value ||
-    activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
+    [
+      wootConstants.ASSIGNEE_TYPE.ALL,
+      wootConstants.ASSIGNEE_TYPE.ASSISTANT,
+    ].includes(activeAssigneeTab.value)
   );
 });
 
@@ -315,6 +319,11 @@ function filterByAssigneeTab(conversations) {
   if (activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.UNASSIGNED) {
     return conversations.filter(c => !c.meta?.assignee);
   }
+  if (activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ASSISTANT) {
+    return conversations.filter(
+      c => c.status === wootConstants.STATUS_TYPE.PENDING
+    );
+  }
   return [...conversations];
 }
 
@@ -333,6 +342,8 @@ const conversationList = computed(() => {
       localConversationList = [...mineChatsList.value(filters)];
     } else if (activeAssigneeTab.value === 'unassigned') {
       localConversationList = [...unAssignedChatsList.value(filters)];
+    } else if (activeAssigneeTab.value === 'assistant') {
+      localConversationList = [...assistantChatsList.value(filters)];
     } else {
       localConversationList = [...allChatList.value(filters)];
     }

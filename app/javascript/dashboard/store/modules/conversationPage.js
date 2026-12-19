@@ -5,12 +5,14 @@ const state = {
     me: 0,
     unassigned: 0,
     all: 0,
+    assistant: 0,
     appliedFilters: 0,
   },
   hasEndReached: {
     me: false,
     unassigned: false,
     all: false,
+    assistant: false,
   },
 };
 
@@ -51,6 +53,7 @@ export const mutations = {
         ...$state.hasEndReached,
         unassigned: true,
         me: true,
+        assistant: true,
       };
     }
     $state.hasEndReached = {
@@ -63,6 +66,7 @@ export const mutations = {
       me: 0,
       unassigned: 0,
       all: 0,
+      assistant: 0,
       appliedFilters: 0,
     };
 
@@ -70,6 +74,7 @@ export const mutations = {
       me: false,
       unassigned: false,
       all: false,
+      assistant: false,
       appliedFilters: false,
     };
   },

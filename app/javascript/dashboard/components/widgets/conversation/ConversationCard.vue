@@ -58,6 +58,8 @@ const showMetaSection = computed(() => {
   );
 });
 
+const isAssistantHandling = computed(() => props.chat.status === 'pending');
+
 const isAIAssignee = computed(() =>
   ['AgentBot', 'Captain::Assistant'].includes(props.chat?.meta?.assignee_type)
 );
@@ -213,6 +215,16 @@ watch(
           {{ $t(`CHAT_LIST.NO_MESSAGES`) }}
         </span>
       </p>
+      <span
+        v-if="isAssistantHandling"
+        class="mx-2 text-n-slate-11 text-xs font-medium leading-3 py-0.5 inline-flex items-center gap-1"
+      >
+        <Icon
+          icon="i-lucide-bot"
+          class="size-3 text-n-slate-11 flex-shrink-0"
+        />
+        {{ $t('CHAT_LIST.ASSISTANT_HANDLING') }}
+      </span>
       <div
         class="absolute flex flex-col ltr:right-3 rtl:left-3"
         :class="showMetaSection ? 'top-8' : 'top-4'"
