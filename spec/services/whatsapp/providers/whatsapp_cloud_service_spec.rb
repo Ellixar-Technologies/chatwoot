@@ -551,6 +551,32 @@ describe Whatsapp::Providers::WhatsappCloudService do
     end
   end
 
+  describe '#send_typing_indicator' do
+    let(:typing_url) { 'https://graph.facebook.com/v24.0/123456789/messages' }
+
+    it 'marks the message read and shows the typing indicator' do
+      request = stub_request(:post, typing_url)
+                .with(
+                  headers: { 'Authorization' => "Bearer #{whatsapp_channel.provider_config['api_key']}" },
+                  body: { messaging_product: 'whatsapp', status: 'read', message_id: 'wamid.incoming',
+                          typing_indicator: { type: 'text' } }.to_json
+                )
+                .to_return(status: 200, body: { success: true }.to_json, headers: response_headers)
+
+      expect(service.send_typing_indicator('wamid.incoming')).to be(true)
+      expect(request).to have_been_requested
+    end
+
+    it 'logs and returns false when Meta returns an error' do
+      stub_request(:post, typing_url)
+        .to_return(status: 400, body: { error: { message: 'Invalid message id' } }.to_json, headers: response_headers)
+      allow(Rails.logger).to receive(:warn)
+
+      expect(service.send_typing_indicator('wamid.unknown')).to be(false)
+      expect(Rails.logger).to have_received(:warn).with(/Invalid message id/)
+    end
+  end
+
   describe '#handle_error' do
     let(:error_message) { 'Invalid message format' }
     let(:error_response) do

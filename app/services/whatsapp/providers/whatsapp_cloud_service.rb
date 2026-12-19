@@ -1,4 +1,4 @@
-class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseService
+class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseService # rubocop:disable Metrics/ClassLength
   def send_message(phone_number, message)
     @message = message
 
@@ -94,6 +94,25 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
 
   def media_url(media_id)
     "#{api_base_path}/v13.0/#{media_id}"
+  end
+
+  # Marks the customer's message as read and shows "typing..." to them for up to 25 seconds or until the next reply.
+  def send_typing_indicator(message_id)
+    response = HTTParty.post(
+      "#{phone_id_path('v24.0')}/messages",
+      headers: api_headers,
+      body: {
+        messaging_product: 'whatsapp',
+        status: 'read',
+        message_id: message_id,
+        typing_indicator: { type: 'text' }
+      }.to_json
+    )
+    return true if response.success?
+
+    Rails.logger.warn("[WHATSAPP_TYPING_INDICATOR] failed channel_id=#{whatsapp_channel.id} http_status=#{response.code} " \
+                      "meta_error=#{error_message(response)}")
+    false
   end
 
   private
