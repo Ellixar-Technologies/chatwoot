@@ -9,7 +9,7 @@ class Conversations::MessageWindowService
   def can_reply?
     return true if messaging_window.blank?
 
-    last_message_in_messaging_window?(messaging_window)
+    last_message_in_messaging_window?(messaging_window) || last_call_in_messaging_window?(messaging_window)
   end
 
   private
@@ -35,6 +35,15 @@ class Conversations::MessageWindowService
     return false if last_incoming_message.nil?
 
     Time.current < last_incoming_message.created_at + time
+  end
+
+  # A WhatsApp call from the customer also opens the window. Calls do not reach the inbox, so the
+  # service that answers them stamps the conversation with custom attribute last_call_at (Unix time).
+  def last_call_in_messaging_window?(time)
+    return false unless @conversation.inbox.channel_type == 'Channel::Whatsapp'
+
+    called_at = @conversation.custom_attributes&.dig('last_call_at').to_i
+    called_at.positive? && Time.current < Time.zone.at(called_at) + time
   end
 
   def api_messaging_window
@@ -65,6 +74,19 @@ class Conversations::MessageWindowService
   end
 
   def last_incoming_message
-    @last_incoming_message ||= @conversation.messages.where(account_id: @conversation.account_id).incoming&.last
+    @last_incoming_message ||= incoming_messages.last
+  end
+
+  # WhatsApp's window belongs to the customer's number, not to one conversation, so count their
+  # messages in every conversation of this inbox.
+  def incoming_messages
+    scope = Message.where(account_id: @conversation.account_id).incoming
+    return scope.where(conversation_id: @conversation.id) unless whatsapp_contact_window?
+
+    scope.where(conversation_id: Conversation.where(contact_inbox_id: @conversation.contact_inbox_id).select(:id))
+  end
+
+  def whatsapp_contact_window?
+    @conversation.inbox.channel_type == 'Channel::Whatsapp' && @conversation.contact_inbox_id.present?
   end
 end

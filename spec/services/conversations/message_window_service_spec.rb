@@ -361,6 +361,31 @@ RSpec.describe Conversations::MessageWindowService do
     let!(:whatsapp_inbox) { create(:inbox, channel: whatsapp_channel, account: whatsapp_channel.account) }
     let!(:conversation) { create(:conversation, inbox: whatsapp_inbox, account: whatsapp_channel.account) }
 
+    it 'counts an incoming message in another conversation of the same contact' do
+      other = create(:conversation, inbox: whatsapp_inbox, account: whatsapp_channel.account,
+                                    contact: conversation.contact, contact_inbox: conversation.contact_inbox)
+      create(:message, account: conversation.account, inbox: whatsapp_inbox, conversation: other,
+                       message_type: :incoming, created_at: 2.hours.ago)
+      expect(described_class.new(conversation).can_reply?).to be true
+    end
+
+    it 'does not count incoming messages from other contacts' do
+      stranger = create(:conversation, inbox: whatsapp_inbox, account: whatsapp_channel.account)
+      create(:message, account: conversation.account, inbox: whatsapp_inbox, conversation: stranger,
+                       message_type: :incoming, created_at: 2.hours.ago)
+      expect(described_class.new(conversation).can_reply?).to be false
+    end
+
+    it 'counts a recent call from the customer' do
+      conversation.update!(custom_attributes: { 'last_call_at' => 3.hours.ago.to_i })
+      expect(described_class.new(conversation).can_reply?).to be true
+    end
+
+    it 'does not count a call older than 24 hours' do
+      conversation.update!(custom_attributes: { 'last_call_at' => 25.hours.ago.to_i })
+      expect(described_class.new(conversation).can_reply?).to be false
+    end
+
     it 'return false if the last message is outgoing' do
       service = described_class.new(conversation)
       expect(service.can_reply?).to be false
