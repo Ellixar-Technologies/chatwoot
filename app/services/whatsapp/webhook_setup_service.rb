@@ -74,7 +74,10 @@ class Whatsapp::WebhookSetupService
     callback_url = build_callback_url
     verify_token = @channel.provider_config['webhook_verify_token']
     phone_number_id = @channel.provider_config['phone_number_id']
+    app_secret = @channel.provider_config['app_secret']
 
+    # Manual setup stores the app secret: use it to give a new Meta app its app-level webhook first.
+    Whatsapp::AppWebhookSubscriptionService.new(@access_token, app_secret).ensure_subscribed(callback_url, verify_token) if app_secret.present?
     @api_client.subscribe_phone_number_webhook(@waba_id, phone_number_id, callback_url, verify_token, subscribed_fields: subscribed_fields)
   rescue StandardError => e
     Rails.logger.error("[WHATSAPP] Webhook setup failed: #{e.message}")

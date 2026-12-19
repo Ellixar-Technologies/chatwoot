@@ -24,6 +24,7 @@ describe Whatsapp::WebhookSetupService do
   let(:service) { described_class.new(channel, waba_id, access_token) }
   let(:api_client) { instance_double(Whatsapp::FacebookApiClient) }
   let(:health_service) { instance_double(Whatsapp::HealthService) }
+  let(:app_webhook) { instance_double(Whatsapp::AppWebhookSubscriptionService, ensure_subscribed: true) }
 
   before do
     # Stub webhook teardown to prevent HTTP calls during cleanup
@@ -33,6 +34,7 @@ describe Whatsapp::WebhookSetupService do
     Channel::Whatsapp.destroy_all
     allow(Whatsapp::FacebookApiClient).to receive(:new).and_return(api_client)
     allow(Whatsapp::HealthService).to receive(:new).and_return(health_service)
+    allow(Whatsapp::AppWebhookSubscriptionService).to receive(:new).and_return(app_webhook)
 
     # Default stubs for phone_number_verified? and health service
     allow(api_client).to receive(:phone_number_verified?).and_return(false)
@@ -304,6 +306,50 @@ describe Whatsapp::WebhookSetupService do
           expect(api_client).to receive(:register_phone_number)
           expect(api_client).to receive(:subscribe_phone_number_webhook)
           expect { service.perform }.not_to raise_error
+        end
+      end
+    end
+
+    context 'when the channel was set up manually with an app secret' do
+      before do
+        channel.provider_config = channel.provider_config.merge('app_secret' => 'manual_app_secret')
+        allow(api_client).to receive(:phone_number_verified?).with('123456789').and_return(true)
+        allow(api_client).to receive(:subscribe_phone_number_webhook).and_return({ 'success' => true })
+      end
+
+      it 'makes sure the app webhook exists before overriding the phone callback' do
+        calls = []
+        allow(app_webhook).to receive(:ensure_subscribed) { calls << :app_webhook }
+        allow(api_client).to receive(:subscribe_phone_number_webhook) { calls << :phone_webhook }
+
+        with_modified_env FRONTEND_URL: 'https://app.chatwoot.com' do
+          service.perform
+          expect(Whatsapp::AppWebhookSubscriptionService).to have_received(:new).with(access_token, 'manual_app_secret')
+          expect(app_webhook).to have_received(:ensure_subscribed)
+            .with('https://app.chatwoot.com/webhooks/whatsapp/+1234567890', 'test_verify_token')
+          expect(calls).to eq(%i[app_webhook phone_webhook])
+        end
+      end
+
+      it 'stops with the app webhook error instead of a cryptic Meta one' do
+        allow(app_webhook).to receive(:ensure_subscribed).and_raise('The Meta app already has a WhatsApp webhook')
+        with_modified_env FRONTEND_URL: 'https://app.chatwoot.com' do
+          expect { service.perform }.to raise_error(/Webhook setup failed: The Meta app already has a WhatsApp webhook/)
+          expect(api_client).not_to have_received(:subscribe_phone_number_webhook)
+        end
+      end
+    end
+
+    context 'when the channel has no app secret' do
+      before do
+        allow(api_client).to receive(:phone_number_verified?).with('123456789').and_return(true)
+        allow(api_client).to receive(:subscribe_phone_number_webhook).and_return({ 'success' => true })
+      end
+
+      it 'skips the app webhook step' do
+        with_modified_env FRONTEND_URL: 'https://app.chatwoot.com' do
+          service.perform
+          expect(Whatsapp::AppWebhookSubscriptionService).not_to have_received(:new)
         end
       end
     end
